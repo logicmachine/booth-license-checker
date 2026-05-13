@@ -329,6 +329,23 @@ const VN3_OPTIONS = [
       { label: '権利者に個別に問い合わせて下さい',   matchText: '問い合わせ',   type: 'contact' },
     ],
   },
+
+  // ── 9. 許諾期間および許諾の変更等 ─────────────────────────────────────
+  {
+    id: 'license-period',
+    label: '許諾期間および許諾の変更等',
+    en: 'License Period and Modification of Terms',
+    category: 'other',
+    categoryLabel: 'その他',
+    choices: [
+      { label: '権利者の指示があるまで（規約変更・終了指示への対応義務あり）',   matchText: '利用の終了が指示されるまで',           type: 'conditional' },
+      { label: '期間の定めなし（規約変更後の利用継続で同意とみなす）',           matchText: '当該変更に同意したものとみなします',   type: 'conditional' },
+      { label: '期間の定めなし（規約変更後のバージョンアップには再同意が必要）', matchText: 'バージョンアップには適用されません',   type: 'conditional' },
+      // 「その他（自由記述）」はフリーテキストのため特定の matchText では検出できない。
+      // extractLicensePeriodIndex 関数が見出し検出後に他の選択肢がマッチしない場合に index 3 を返す。
+      { label: 'その他（自由記述・要確認）',                                 matchText: '__other__',                          type: 'contact' },
+    ],
+  },
 ];
 
 // カテゴリ一覧（表示順）

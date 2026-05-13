@@ -267,6 +267,8 @@
       if (!result.has(opt.id)) result.set(opt.id, -1);
     }
 
+    result.set('license-period', extractLicensePeriodIndex(text));
+
     return {
       conditions: result,
       isGeneratorDoc: footerInfo.found,
@@ -314,6 +316,27 @@
     const trimmed = cleanPdfText(content.trim().replace(/\s*[\d０-９]+[.．]\s*$/, '').trim());
     if (!trimmed || /^[\s　]*なし[\s　]*$/.test(trimmed)) return null;
     return trimmed;
+  }
+
+  function extractLicensePeriodIndex(text) {
+    const option = VN3_OPTIONS.find(o => o.id === 'license-period');
+    if (!option) return -1;
+
+    // 選択肢 0〜2 の matchText（具体的・長い順）で検索
+    const specificChoices = option.choices
+      .map((c, i) => ({ matchText: c.matchText, i }))
+      .filter(({ matchText }) => matchText !== '__other__')
+      .sort((a, b) => b.matchText.length - a.matchText.length);
+
+    for (const { matchText, i } of specificChoices) {
+      if (text.includes(matchText)) return i;
+    }
+
+    // セクション見出しが存在すれば「その他（自由記述）」と判断 (index 3)
+    // pdf.js がスペースを挿入する場合があるため \s* で吸収する
+    if (/許諾期間\s*および\s*許諾の変更等/.test(text)) return 3;
+
+    return -1;
   }
 
   function cleanPdfText(text) {
